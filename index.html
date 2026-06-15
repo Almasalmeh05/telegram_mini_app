@@ -2,21 +2,93 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Telegram Mini App</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wallpapers Hub</title>
 
-<script src="//libtl.com/sdk.js"
-data-zone="11148451"
-data-sdk="show_11148451">
-</script>
+<style>
+body{
+font-family: Arial, sans-serif;
+background:#111;
+color:white;
+text-align:center;
+margin:0;
+padding:20px;
+}
 
+h1{
+margin-bottom:20px;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:15px;
+}
+
+.wallpaper{
+background:#222;
+border-radius:10px;
+overflow:hidden;
+padding:10px;
+}
+
+.wallpaper img{
+width:100%;
+border-radius:8px;
+}
+
+button{
+margin-top:10px;
+padding:10px;
+width:100%;
+border:none;
+border-radius:6px;
+background:#0088cc;
+color:white;
+cursor:pointer;
+}
+</style>
 </head>
+
 <body>
 
-<h1>Min Telegram Mini App</h1>
+<h1> Wallpapers Hub</h1>
 
-<button onclick="show_11148451()">
-Visa annons
+<div class="gallery">
+
+<div class="wallpaper">
+<img src="https://picsum.photos/300/600?1">
+<button onclick="downloadWallpaper('https://picsum.photos/1080/1920?1')">
+Ladda ner
 </button>
+</div>
+
+<div class="wallpaper">
+<img src="https://picsum.photos/300/600?2">
+<button onclick="downloadWallpaper('https://picsum.photos/1080/1920?2')">
+Ladda ner
+</button>
+</div>
+
+<div class="wallpaper">
+<img src="https://picsum.photos/300/600?3">
+<button onclick="downloadWallpaper('https://picsum.photos/1080/1920?3')">
+Ladda ner
+</button>
+</div>
+
+</div>
+
+<script>
+function downloadWallpaper(url){
+
+if(typeof show_11148451 === 'function'){
+show_11148451();
+}
+
+window.open(url,'_blank');
+}
+</script>
 
 </body>
 </html>
