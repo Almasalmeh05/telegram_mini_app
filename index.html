@@ -1,93 +1,204 @@
 <!DOCTYPE html>
-<html>
+<html lang="sv">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Wallpapers Hub</title>
 
 <style>
-body{
-font-family: Arial, sans-serif;
-background:#111;
-color:white;
-text-align:center;
+
+*{
 margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#0d0d0d;
+color:white;
 padding:20px;
 }
 
 h1{
-margin-bottom:20px;
+text-align:center;
+margin-bottom:25px;
+font-size:32px;
 }
 
 .gallery{
+
 display:grid;
-grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-gap:15px;
+grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+gap:18px;
+
 }
 
 .wallpaper{
-background:#222;
-border-radius:10px;
+
+background:#1a1a1a;
+border-radius:18px;
 overflow:hidden;
-padding:10px;
+transition:.3s;
+box-shadow:0 5px 20px rgba(0,0,0,.5);
+
+}
+
+.wallpaper:hover{
+
+transform:translateY(-8px);
+
 }
 
 .wallpaper img{
+
 width:100%;
-border-radius:8px;
+height:330px;
+object-fit:cover;
+display:block;
+
+}
+
+.buttons{
+
+padding:12px;
+
 }
 
 button{
-margin-top:10px;
-padding:10px;
+
 width:100%;
+padding:12px;
 border:none;
-border-radius:6px;
+border-radius:10px;
+font-size:15px;
+cursor:pointer;
 background:#0088cc;
 color:white;
-cursor:pointer;
+transition:.3s;
+
 }
+
+button:hover{
+
+background:#00a2f0;
+
+}
+
+.preview{
+
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.95);
+
+display:none;
+
+justify-content:center;
+align-items:center;
+
+z-index:999;
+
+}
+
+.preview img{
+
+max-width:95%;
+max-height:95%;
+border-radius:15px;
+
+}
+
+.preview span{
+
+position:absolute;
+top:20px;
+right:30px;
+font-size:40px;
+cursor:pointer;
+
+}
+
 </style>
 </head>
-
 <body>
 
-<h1> Wallpapers Hub</h1>
+<h1>📱 Wallpapers Hub</h1>
 
 <div class="gallery">
 
 <div class="wallpaper">
-<img src="https://picsum.photos/300/600?1">
-<button onclick="downloadWallpaper('https://picsum.photos/1080/1920?1')">
-Ladda ner
+<img loading="lazy"
+src="https://picsum.photos/500/900?1"
+onclick="openPreview(this.src)">
+<div class="buttons">
+<button onclick="downloadWallpaper('https://picsum.photos/1440/2560?1')">
+Download
 </button>
+</div>
 </div>
 
 <div class="wallpaper">
-<img src="https://picsum.photos/300/600?2">
-<button onclick="downloadWallpaper('https://picsum.photos/1080/1920?2')">
-Ladda ner
+<img loading="lazy"
+src="https://picsum.photos/500/900?2"
+onclick="openPreview(this.src)">
+<div class="buttons">
+<button onclick="downloadWallpaper('https://picsum.photos/1440/2560?2')">
+Download
 </button>
+</div>
 </div>
 
 <div class="wallpaper">
-<img src="https://picsum.photos/300/600?3">
-<button onclick="downloadWallpaper('https://picsum.photos/1080/1920?3')">
-Ladda ner
+<img loading="lazy"
+src="https://picsum.photos/500/900?3"
+onclick="openPreview(this.src)">
+<div class="buttons">
+<button onclick="downloadWallpaper('https://picsum.photos/1440/2560?3')">
+Download
 </button>
 </div>
+</div>
+
+</div>
+
+<div class="preview" id="preview">
+
+<span onclick="closePreview()">✕</span>
+
+<img id="previewImg">
 
 </div>
 
 <script>
+
 function downloadWallpaper(url){
 
-if(typeof show_11148451 === 'function'){
+if(typeof show_11148451==="function"){
 show_11148451();
 }
 
-window.open(url,'_blank');
+window.open(url,"_blank");
+
 }
+
+function openPreview(src){
+
+document.getElementById("preview").style.display="flex";
+
+document.getElementById("previewImg").src=src;
+
+}
+
+function closePreview(){
+
+document.getElementById("preview").style.display="none";
+
+}
+
 </script>
 
 </body>
